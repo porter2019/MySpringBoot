@@ -1,6 +1,7 @@
 package com.xxx.myspringboot.service.impl.common;
 
 import com.xxx.myspringboot.properties.MqttProperties;
+import com.xxx.myspringboot.service.common.IMQTTService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.integration.mqtt.support.MqttHeaders;
@@ -10,12 +11,12 @@ import org.springframework.stereotype.Service;
 
 @Service
 @ConditionalOnProperty(prefix = "mqtt", name = "enable", havingValue = "true", matchIfMissing = false)
-public class MQTTService {
+public class MQTTServiceImpl implements IMQTTService {
 
     private final MessageChannel mqttOutboundChannel;
     private final MqttProperties mqttProperties;
 
-    public MQTTService(@Qualifier("mqttOutboundChannel") MessageChannel mqttOutboundChannel, MqttProperties mqttProperties) {
+    public MQTTServiceImpl(@Qualifier("mqttOutboundChannel") MessageChannel mqttOutboundChannel, MqttProperties mqttProperties) {
         this.mqttOutboundChannel = mqttOutboundChannel;
         this.mqttProperties = mqttProperties;
     }
