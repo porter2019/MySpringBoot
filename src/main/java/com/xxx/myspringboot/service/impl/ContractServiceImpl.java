@@ -100,7 +100,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
      * @param entity 包含合同信息的实体对象
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void add(Contract entity) {
         entity.setCode(generateNextCode(entity.getCType() == ContractTypeEnum.Buy ? "BB" : "SS"));
         baseMapper.insert(entity);
@@ -118,7 +118,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
      * @param entity 包含合同信息的实体对象
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void edit(Contract entity) {
         updateById(entity);
         ItemDiffModifyService.sync(contractItemMapper, entity.getItemList(), entity.getId(), ContractItem::getId, ContractItem::getContractId, ContractItem::setContractId);

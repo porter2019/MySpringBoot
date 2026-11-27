@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor //Lombok 自动生成构造器
+@RequiredArgsConstructor
 public class PermissionSyncService {
 
     private final PermissionScanner permissionScanner;

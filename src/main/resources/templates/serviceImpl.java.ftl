@@ -85,7 +85,7 @@ public class ${table.serviceImplName} extends ServiceImpl<${table.mapperName}, $
     * @param entity 实体对象
     */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void add(${entity} entity) {
         entity.setCode(generateNextCode(entity.getCType() == ${entity}TypeEnum.Buy ? "BB" : "SS"));
         baseMapper.insert(entity);
@@ -103,7 +103,7 @@ public class ${table.serviceImplName} extends ServiceImpl<${table.mapperName}, $
     * @param entity 实体对象
     */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void edit(${entity} entity) {
         updateById(entity);
 //        ItemDiffModifyService.sync(contractItemMapper, entity.getItemList(), entity.getId(), ContractItem::getId, ContractItem::getContractId, ContractItem::setContractId);

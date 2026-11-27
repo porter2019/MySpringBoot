@@ -12,7 +12,7 @@ import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
 /**
- * 明细表修改服务
+ * 明细表修改工具服务类
  */
 public class ItemDiffModifyService {
     /**

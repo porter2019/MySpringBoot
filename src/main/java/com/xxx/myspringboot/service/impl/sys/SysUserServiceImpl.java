@@ -143,7 +143,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     // 删除
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public boolean delete(Set<Long> idList) {
         if (idList.isEmpty()) {
             return false;
